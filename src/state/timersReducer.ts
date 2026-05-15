@@ -5,6 +5,7 @@ export interface TimerState {
   label: string;
   durationMs: number;
   remainingMs: number;
+  resetTargetMs: number;
   status: TimerStatus;
   startedAt: number | null;
 }
@@ -38,6 +39,10 @@ export type Action =
   | { type: 'resumeAll'; now: number }
   | { type: 'resetAll' };
 
+function resetTarget(timer: TimerState): number {
+  return timer.resetTargetMs ?? timer.durationMs;
+}
+
 function genId(): string {
   if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) {
     return crypto.randomUUID();
@@ -58,6 +63,7 @@ export function createTimer(label?: string, durationMs = DEFAULT_DURATION_MS): T
     label: label ?? 'Timer',
     durationMs,
     remainingMs: durationMs,
+    resetTargetMs: durationMs,
     status: 'idle',
     startedAt: null,
   };
@@ -93,6 +99,7 @@ export function reducer(state: AppState, action: Action): AppState {
             ...t,
             durationMs: dur,
             remainingMs: dur,
+            resetTargetMs: dur,
             status: 'idle',
             startedAt: null,
           };
@@ -100,9 +107,7 @@ export function reducer(state: AppState, action: Action): AppState {
       };
 
     case 'setRemaining':
-      // Adjust remaining time without resetting the configured duration —
-      // used when scrolling the dial while paused. Reset still returns to
-      // the original durationMs.
+      // Adjust remaining time without changing the reset target captured at start.
       return {
         timers: state.timers.map((t) => {
           if (t.id !== action.id) return t;
@@ -118,7 +123,12 @@ export function reducer(state: AppState, action: Action): AppState {
           if (t.id !== action.id) return t;
           if (t.status === 'running' || t.status === 'finished') return t;
           if (t.remainingMs <= 0) return t;
-          return { ...t, status: 'running', startedAt: action.now };
+          return {
+            ...t,
+            status: 'running',
+            startedAt: action.now,
+            resetTargetMs: t.status === 'idle' ? t.remainingMs : resetTarget(t),
+          };
         }),
       };
 
@@ -137,7 +147,7 @@ export function reducer(state: AppState, action: Action): AppState {
       return {
         timers: state.timers.map((t) =>
           t.id === action.id
-            ? { ...t, remainingMs: t.durationMs, status: 'idle', startedAt: null }
+            ? { ...t, remainingMs: resetTarget(t), status: 'idle', startedAt: null }
             : t,
         ),
       };
@@ -183,7 +193,7 @@ export function reducer(state: AppState, action: Action): AppState {
       return {
         timers: state.timers.map((t) => ({
           ...t,
-          remainingMs: t.durationMs,
+          remainingMs: resetTarget(t),
           status: 'idle',
           startedAt: null,
         })),
@@ -204,6 +214,7 @@ export function fromPersisted(persisted: PersistedTimer[]): TimerState[] {
     label: p.label,
     durationMs: p.durationMs,
     remainingMs: p.durationMs,
+    resetTargetMs: p.durationMs,
     status: 'idle',
     startedAt: null,
   }));

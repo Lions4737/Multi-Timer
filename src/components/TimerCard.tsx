@@ -71,6 +71,11 @@ export function TimerCard({
     }
   };
 
+  const onReset = () => {
+    stopAlarm(timer.id);
+    dispatch({ type: 'reset', id: timer.id });
+  };
+
   const onDelete = () => {
     if (timer.status === 'running') {
       const ok = window.confirm(`Delete "${timer.label}"? It is currently running.`);
@@ -81,8 +86,7 @@ export function TimerCard({
   };
 
   const onStopAlarm = () => {
-    stopAlarm(timer.id);
-    dispatch({ type: 'reset', id: timer.id });
+    onReset();
   };
 
   const commitLabel = () => {
@@ -126,9 +130,9 @@ export function TimerCard({
   const isPaused = timer.status === 'paused';
   const isIdle = timer.status === 'idle';
   // Editable when idle (configures duration) or paused (adjusts remaining
-  // before resuming). Reset still snaps back to the original duration.
+  // before resuming). Reset returns to the time captured when starting.
   const editable = isIdle || isPaused;
-  const shown = isIdle ? timer.durationMs : display;
+  const shown = isIdle ? timer.remainingMs : display;
   const startLabel = isRunning ? 'Stop' : isPaused ? 'Resume' : 'Start';
   const startVariant = isRunning
     ? styles.danger
@@ -210,14 +214,23 @@ export function TimerCard({
             Stop Alarm
           </button>
         ) : (
-          <button
-            type="button"
-            className={`${styles.controlButton} ${startVariant}`}
-            onClick={onStartPause}
-            disabled={!isRunning && timer.remainingMs <= 0}
-          >
-            {startLabel}
-          </button>
+          <>
+            <button
+              type="button"
+              className={`${styles.controlButton} ${startVariant}`}
+              onClick={onStartPause}
+              disabled={!isRunning && timer.remainingMs <= 0}
+            >
+              {startLabel}
+            </button>
+            <button
+              type="button"
+              className={`${styles.controlButton} ${styles.secondary}`}
+              onClick={onReset}
+            >
+              Reset
+            </button>
+          </>
         )}
       </div>
     </div>
