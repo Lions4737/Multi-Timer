@@ -1,0 +1,172 @@
+.card {
+  width: 280px;
+  height: var(--timer-card-height);
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: #f9fafb;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  position: relative;
+  cursor: grab;
+  transition: border-color 0.2s ease, background 0.2s ease, opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+.dragging {
+  opacity: 0.4;
+  cursor: grabbing;
+}
+
+.dragOver {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.35);
+}
+
+.running {
+  border-color: #34d399;
+}
+
+.finished {
+  border-color: #f87171;
+  background: #3f1d1d;
+  animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { background: #3f1d1d; }
+  50% { background: #5a2424; }
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.label {
+  background: transparent;
+  border: none;
+  color: #e5e7eb;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: text;
+  padding: 0.25rem 0.4rem;
+  border-radius: 4px;
+  text-align: left;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.label:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.labelInput {
+  flex: 1;
+  min-width: 0;
+  background: #111827;
+  border: 1px solid #4b5563;
+  border-radius: 4px;
+  color: #f9fafb;
+  padding: 0.25rem 0.4rem;
+  font: inherit;
+}
+
+.delete {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  font-size: 1.25rem;
+  line-height: 1;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.delete:hover {
+  background: #7f1d1d;
+  color: #fecaca;
+}
+
+.display {
+  font-variant-numeric: tabular-nums;
+  font-size: 2.5rem;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.04em;
+  margin: 0.25rem 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.controls {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.controlButton {
+  flex: 1;
+  background: #374151;
+  color: #f9fafb;
+  border: 1px solid #4b5563;
+  border-radius: 6px;
+  padding: 0.45rem 0.5rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.controlButton:hover:not(:disabled) {
+  background: #4b5563;
+}
+
+.controlButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.primary {
+  background: #2563eb;
+  border-color: #1d4ed8;
+}
+
+.primary:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.danger {
+  background: #b91c1c;
+  border-color: #991b1b;
+}
+
+.danger:hover:not(:disabled) {
+  background: #991b1b;
+}
+
+.success {
+  background: #15803d;
+  border-color: #166534;
+}
+
+.success:hover:not(:disabled) {
+  background: #166534;
+}

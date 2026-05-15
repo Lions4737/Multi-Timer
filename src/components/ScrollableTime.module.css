@@ -1,0 +1,73 @@
+.time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 2.5rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  user-select: none;
+  line-height: 1;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6px;
+  border-radius: 8px;
+  min-width: 2.6ch;
+  position: relative;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.sectionEditable {
+  cursor: ns-resize;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  gap: 2px;
+}
+
+.sectionEditable:hover,
+.sectionEditable:focus-visible,
+.sectionEditable:focus-within {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.25);
+  outline: none;
+}
+
+.value {
+  line-height: 1;
+}
+
+.chev {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  font-size: 0.55rem;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+  cursor: pointer;
+  /* Height is always reserved so the dial does not jump on hover. */
+  height: 0.75rem;
+  opacity: 0;
+  transition: opacity 0.12s ease, color 0.12s ease;
+}
+
+.sectionEditable:hover .chev,
+.sectionEditable:focus-visible .chev,
+.sectionEditable:focus-within .chev {
+  opacity: 1;
+}
+
+.chev:hover {
+  color: #f9fafb;
+}
+
+.colon {
+  padding: 0;
+  align-self: center;
+}
